@@ -293,10 +293,30 @@ select * from userData where first_name LIKE '%ig%'
 select * from userData where first_name LIKE '__a%'
 
 
+CREATE TABLE orderData (
+id int PRIMARY KEY,
+cus_name VARCHAR(30),
+orderDate DATE,
+orderTime TIME,
+lastupdate DATETIME
+)
 
+INSERT INTO orderData VALUES(
+1, "Vignesh", '2026-10-10', '10:10:10', '2026-10-10 10:10:10'
+)
 
+select * from orderData
+INSERT INTO orderData VALUES (2, "Arvind", CURDATE(), CURTIME(), NOW())
 
+select DATE_FORMAT(orderDate, '%d/%m/%y') from orderData
 
+select DATE_FORMAT(orderDate, '%d-%m-%Y') from orderData
 
+select DATE_FORMAT(lastupdate, '%d-%m-%y %H:%i:%s') from orderData
 
+select * from orderData where orderDate  >= CURDATE()-INTERVAL 7 DAY
+
+select * from orderData where orderDate  >= CURDATE()-INTERVAL 3 MONTH
+
+select * from orderData where orderDate  >= CURDATE()-INTERVAL 1 YEAR
 
