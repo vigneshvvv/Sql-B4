@@ -320,3 +320,78 @@ select * from orderData where orderDate  >= CURDATE()-INTERVAL 3 MONTH
 
 select * from orderData where orderDate  >= CURDATE()-INTERVAL 1 YEAR
 
+CREATE INDEX first_nameindex on userData(first_name)
+
+select * from employeeDataSet
+
+
+with avgSalary as (select AVG(salary) as avg_salary from employeeDataSet)
+select * from employeeDataSet where salary > 
+(select avg_salary from avgSalary)
+
+
+with department_groupedSalary as (select department, AVG(salary)  as avg_salary 
+from employeeDataSet group by department)
+select * from department_groupedSalary where avg_salary > 50000
+
+
+select emp_name, salary, 
+CASE
+   when salary > 50000 THEN 'A Grade'
+   when salary > 30000 THEN 'B Grade'
+   when salary > 10000 then 'C Grade'
+   else 'Intern'
+END AS result
+from employeeDataSet
+
+
+select * from employeeDataSet
+
+
+UPDATE employeeDataSet SET salary = 
+CASE
+	when department = 'DEV' THEN salary+1000
+    when department = 'Cloud' then salary + 1500
+    when department = 'TESTING' then salary + 1000
+    else salary+500
+END
+
+SET SQL_SAFE_UPDATES = 0;
+
+SET SQL_SAFE_UPDATES = 1;
+
+select * from employeeDataSet order by 
+CASE 
+	when department = 'DEV' then 1
+    when department = 'Cloud' then 2
+    when department = 'TESTING' then 3
+    else 4
+END
+
+
+DELIMITER $$
+
+CREATE PROCEDURE empDataProcedure()
+BEGIN
+	select * from employeeDataSet;
+END $$
+
+DELIMITER ;
+
+call empDataProcedure()
+
+show procedure status
+
+drop procedure empDataProcedure
+
+
+
+
+
+
+
+
+
+
+
+
