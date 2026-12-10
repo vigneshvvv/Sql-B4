@@ -250,6 +250,15 @@ as row_num from employeeDataSet) as t where row_num > 1
 select * from (select emp_name, salary, RANK() over(order by salary desc) 
 as row_num from employeeDataSet) as t  where row_num = 3
 
+select emp_name, salary, LAG(salary) OVER(order by id) as previous_salary from employeeDataSet
+
+select emp_name, salary, LEAD(salary) OVER(order by id) as next_salary 
+from employeeDataSet
+
+select emp_name, salary, LAG(salary, 2, 0) OVER(order by id) as previous_salary from employeeDataSet
+
+
+select * from employeeDataSet
 
 CREATE TABLE userData (
 user_id int PRIMARY KEY,
@@ -385,13 +394,51 @@ show procedure status
 drop procedure empDataProcedure
 
 
+select * from customerData
+
+CREATE TRIGGER insrtplace
+before insert on customerData
+for each row
+set New.city = IFNULL(New.city, "Chennai")
 
 
+insert into customerData (customer_id, customer_name,state) VALUES
+(6, "Revanth", "TN")
+
+CREATE TRIGGER updatecusData
+before update on customerData
+for each row
+set New.state = IFNULL(New.state, "TamilNadu")
+
+update customerData set state = NULL where customer_id=6
+
+CREATE TRIGGER updatecusData
+before update on customerData
+for each row
+set New.state = IF(New.state = 'TN', "TamilNadu")
 
 
+DELIMITER $$
+
+CREATE TRIGGER updateStateNew
+BEFORE insert on customerData
+for each row 
+set New.state =
+CASE
+	when New.city is NULL THEN 'TN'
+    when New.city = 'Chennai' then 'TamilNadu'
+    when New.city = 'Banglore' then 'Karnataka'
+    Else New.city
+END $$
+
+DELIMITER ;
 
 
+insert into customerData (customer_id, customer_name,city) VALUES
+(11, "Guru", "Chennai")
 
 
+select * from customerData
 
+DROP TRIGGER updateState
 
