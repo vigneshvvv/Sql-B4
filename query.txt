@@ -442,3 +442,69 @@ select * from customerData
 
 DROP TRIGGER updateState
 
+
+CREATE TABLE AccountInfo(
+account_id INT PRIMARY KEY,
+acc_name VARCHAR(30),
+balance DECIMAL(10,2)
+)
+
+INSERT INTO AccountInfo VALUE 
+(1, "Revanth", 20000),
+(2, "Arun", 50000),
+(3, "Akash", 80000)
+
+select * from AccountInfo
+
+
+START TRANSACTION
+
+UPDATE AccountInfo SET balance = balance-2000 where account_id = 1
+
+UPDATE AccountInfo SET balance = balance+2000 where account_id = 2
+
+COMMIT
+
+select * from AccountInfo
+
+START TRANSACTION
+
+UPDATE AccountInfo SET balance = balance-2000 where account_id = 1
+
+UPDATE AccountInfo SET balance = balance+2000 where account_id = 2
+ROLLBACK
+
+COMMIT
+
+START TRANSACTION
+
+
+UPDATE AccountInfo SET balance = balance-2000 where account_id = 1
+
+SAVEPOINT sp1
+
+UPDATE AccountInfo SET balance = balance+1000 where account_id = 2
+
+SAVEPOINT sp2
+
+UPDATE AccountInfo SET balance = balance+1000 where account_id = 3
+
+ROLLBACK TO SAVEPOINT sp2
+
+
+UPDATE AccountInfo SET balance = balance+1000 where account_id = 1
+
+COMMIT
+
+
+select * from AccountInfo
+
+
+
+
+
+
+
+
+
+
